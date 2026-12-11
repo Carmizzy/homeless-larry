@@ -1,0 +1,25 @@
+# Bicycle and level-victory animations — November 14, 2026
+
+The bicycle set and a separate saved celebration are registered in the action sampler and Animation Studio:
+
+- **Bicycle riding**, 4.00 seconds: opposed barefoot pedalling, saddle and handlebar contacts, delayed head/backpack sway, rotating wheel reflectors and a moving chain. Four pedal revolutions, six wheel revolutions and the drunken sway close at the loop seam.
+- **Bicycle damage**, 1.20 seconds: a sharp rearward jolt, head flinch and delayed recovery. His rear hand keeps steering while the front hand briefly recoils and returns to the bar. Both feet remain on their pedals; the last pose rejoins riding.
+- **Bicycle wipeout**, 3.40 seconds: front-wheel snag, rear-wheel rise, rider release, forward throw and separate pavement impacts. Larry remains prone beside the inverted bicycle while the rear wheel slows. The wreck and Larry each use explicit ground-clearance bounds.
+- **Bicycle level win**, 4.80 seconds: coast and brake, slide down from the saddle, plant the near foot, take a low backward step onto the near pavement, plant it and shuffle the near foot beside it. His left hand moves from the bars to the rear edge of the saddle before his right hand releases. The left hand keeps holding the bike through his drunken wobble and right-handed cheer. Wheels and cranks decelerate to a stop; the planted foot holds still while the other leg steps down.
+- **Victory celebration (saved)**, 3.20 seconds: the original staggered fist raises, two pump accents, small hop, uneven landing and smile are retained for a later level. Its source and standalone GIF are preserved.
+
+`city/bicycle_layout.gd` shares exact seat, grip, wheel and pedal geometry between `bicycle_art.gd` and `bicycle_motion.gd`. The original bicycle art uses chipped rust/teal paint, rubber tyres, metal rims, rotating spokes and reflectors, mudguards, cables, a rear rack, chain, cranks and layered pedals. Pedal platforms sit below Larry's bare soles. His approved pale skin, black beard, torn white tee, jeans and backpack are unchanged.
+
+The bike-win rendering now moves the entire drivetrain behind Larry at the first foot plant (0.95 seconds). The chain, crank and near pedal stay behind both legs through the remaining dismount and celebration, together with the frame and wheels. Riding, damage and wipeout retain their existing layering.
+
+The bike-win right arm uses a closer hanging hand, a brief curled recovery after releasing the bars, and a forearm-led fist raise with a short hold and staggered settling. The left arm retains its earlier straight reach to the rear saddle edge and its original rendering behind the shirt, as requested. The former high backward kick has been replaced by a low step; the free foot stays below the hip and its ankle pitches gently before planting flat.
+
+`city/bicycle_dismount.gd` generates the bicycle win independently of the saved `city/victory_motion.gd` celebration. `action_animation.gd` lets mounted damage interrupt riding and lets a wipeout override a smaller bicycle hit. The future dungeon can sample these assets independently of the studio; obstacle gameplay, bike damage thresholds and the level-win trigger remain future integration.
+
+The studio now has **26 selections**, with readable rows, a mouse-wheel scroll list and automatic scrolling when selecting with Up/Down. The bicycle clips all have mirrored native captures and 48 FPS review media. Both galleries contain 26 cards and 80 valid local links. The full manifest has **2,813 native frames**, including 252 frames for the dismount and its final hold.
+
+Verification includes **1,893 passing checks**, including pedal/grip/saddle attachment, riding-loop continuity, mounted-hit recovery, rider/bike separation, damage priority, saved victory hop/landing, dismount support contacts, foot planting, a below-hip dismounting foot, normal knee flexion, stopped wheels, fixed-length bones, continuous joints and visible studio selection. The complete rig audit covers **6,989 poses and 55,912 bone measurements**. All new native frames are checked for highlights below the street and horizontal camera clipping.
+
+`tools/verify_bicycle_layers.gd` adds **15 passing native rendering checks**: seven dismount/celebration times in both facings must match independently compositing the complete bicycle before Larry. It also confirms that the old chain-over-legs order produces different pixels. The initial mounted frame remains pixel-identical to the previous capture.
+
+Current bike-win review: `artifacts/larry-bike-win.gif`. Previous reviews remain available: `larry-bike-ride.gif`, `larry-bike-hit.gif`, `larry-bike-wipeout.gif`, `larry-victory.gif`, and the earlier four-panel `larry-bike-and-victory-review.gif`. The default and taller galleries contain all individual GIFs, six-pose sheets, native focus sheets and the updated complete reel. Previous direct animation GIFs and the saved victory source are preserved byte-for-byte by the dismount packaging check; its receipt is `artifacts/bike-win-review-verification.json`.
